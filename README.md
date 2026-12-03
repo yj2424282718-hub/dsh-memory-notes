@@ -10,12 +10,12 @@ No database, no vector store, no third-party dependencies.
 
 Four files, each with one job:
 
-| File | Written by | Contents | Injected |
-| --- | --- | --- | --- |
-| `pinned.md` | hand | Stable facts: identity, preferences, red lines, agreements | whole file |
-| `facts.md` | `distill.mjs` | Facts distilled from past sessions | whole file (capped) |
-| `notes.md` | hand | Running notes: project state, conclusions, dead ends | newest part |
-| `sessions.md` | `capture.mjs` | Session digests: opening request, quotes, last request, final answer | newest part |
+| File | Contents | Injected |
+| --- | --- | --- |
+| `pinned.md` | Stable facts: identity, preferences, red lines, agreements | whole file |
+| `facts.md` | Facts distilled from past sessions | whole file (capped) |
+| `notes.md` | Running notes: project state, conclusions, dead ends | newest part |
+| `sessions.md` | Session digests: opening request, quotes, last request, final answer | newest part |
 
 `maxBytes` caps the total (default 12000). When it overflows, each file is truncated from its newest entries.
 
