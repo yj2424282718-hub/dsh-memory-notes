@@ -3,8 +3,6 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Cross-session long-term memory for DeepSeek Harness: injects pinned.md, facts.md, notes.md and the newest part of sessions.md into every system prompt.",
-  "author": "DSH",
-  "license": "MIT",
   "keywords": [
     "dsh",
     "deepseek-harness",

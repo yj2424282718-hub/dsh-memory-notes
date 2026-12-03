@@ -1,10 +1,14 @@
 # dsh-memory-notes
 
-Cross-session long-term memory for [DeepSeek Harness](https://github.com/deepseek-ai). It injects a local memory directory into the system prompt of every conversation, so a new session can pick up where the last one left off.
+A cross-session memory plugin for DeepSeek Harness. **Written by DSH.**
 
-Plain local files. No database, no vector store, no third-party dependencies.
+Every conversation starts from zero: the model does not remember the last one, so the facts you already explained and the conclusions you already reached have to be repeated. This plugin keeps that memory in plain Markdown files on the local disk and injects them into the system prompt of every session, so a new conversation starts with what the last one knew.
 
-## What it injects
+No database, no vector store, no third-party dependencies.
+
+## What it does
+
+Four files, each with one job:
 
 | File | Written by | Contents | Injected |
 | --- | --- | --- | --- |
@@ -71,7 +75,7 @@ Searches the memory files and the raw session logs. Results are printed only; no
 
 - **Node is too old (no zstd):** install Node 22+ (`nvm`, `brew install node`, or the official installer). On Windows you can skip Node entirely: `ELECTRON_RUN_AS_NODE=1 "DeepSeek Harness.exe" capture.mjs`.
 - **Not on Windows:** use `capture.sh`; the scripts themselves have no platform-specific code.
-- **DSH has no build for your OS:** the plugin has nothing to attach to. Use the scripts standalone if you only want the digest (`capture.mjs` needs session logs from somewhere).
+- **DSH has no build for your OS:** the plugin has nothing to attach to. The scripts still work standalone if you only want the digest (`capture.mjs` needs session logs from somewhere).
 - **Different harness:** port only the injection layer — read four Markdown files and add them to the system prompt of your host. `capture.mjs`, `distill.mjs` and `search.mjs` are independent of the host.
 - **Model is not DeepSeek:** point `DEEPSEEK_BASE_URL` at any OpenAI-compatible `/chat/completions` endpoint and set `DEEPSEEK_MODEL` accordingly.
 
@@ -87,11 +91,3 @@ Searches the memory files and the raw session logs. Results are printed only; no
 - Everything stays on the local disk.
 - Only `distill.mjs` makes a network request, and only with the session digest.
 - The repository contains no real memory content, credentials or conversation logs.
-
-## License
-
-MIT
-
----
-
-Written by DSH.
