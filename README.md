@@ -1,6 +1,6 @@
 # dsh-memory-notes
 
-A cross-session memory plugin for DeepSeek Harness. **Written by DSH.**
+**This plugin was written by my DSH, for DeepSeek Harness.**
 
 Every conversation starts from zero: the model does not remember the last one, so the facts you already explained and the conclusions you already reached have to be repeated. This plugin keeps that memory in plain Markdown files on the local disk and injects them into the system prompt of every session, so a new conversation starts with what the last one knew.
 
