@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Cross-session memory",
+    "description": "Injects long-term memory notes from a local directory into every new session's system prompt, so facts from earlier conversations stay available.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,5 @@
+- insert:
+    - id: memory-notes
+      name: 'dsh-memory-notes'
+      config:
+        maxBytes: 20000

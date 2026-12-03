@@ -1,0 +1,10 @@
+node_modules/
+.deepseek_key
+distill.state.json
+*.log
+
+# 真实的记忆内容不入库
+sessions.md
+facts.md
+tech.md
+memory/
