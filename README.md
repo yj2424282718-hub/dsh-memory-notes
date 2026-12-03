@@ -1,6 +1,6 @@
 # dsh-memory-notes
 
-**This plugin was written by my DSH, for DeepSeek Harness.**
+**This plugin was written by my DeepSeek Harness (DSH), for DeepSeek Harness.**
 
 Every conversation starts from zero: the model does not remember the last one, so the facts you already explained and the conclusions you already reached have to be repeated. This plugin keeps that memory in plain Markdown files on the local disk and injects them into the system prompt of every session, so a new conversation starts with what the last one knew.
 
@@ -66,16 +66,16 @@ Searches the memory files and the raw session logs. Results are printed only; no
 
 | | |
 | --- | --- |
-| Windows 10 / 11 | Works. Scripts need **Node ≥ 22.15** for `zlib.zstdDecompressSync`, or reuse the DSH executable as Node (`ELECTRON_RUN_AS_NODE=1`). |
-| macOS / Linux | Works if a DSH desktop build exists for the platform and **Node ≥ 22.15** is installed. Use `capture.sh` instead of `capture.cmd`. |
-| iOS / Android | Not possible. DSH desktop is an Electron host; there is no host process on mobile for the plugin to load into. |
-| Other harnesses | Not supported. `index.js` is bound to DSH's `ctx.systemPrompt.section` API and `capture.mjs` to DSH's session file layout. |
+| Windows 10 / 11 | Works. Scripts need **Node ≥ 22.15** for `zlib.zstdDecompressSync`, or reuse the DeepSeek Harness (DSH) executable as Node (`ELECTRON_RUN_AS_NODE=1`). |
+| macOS / Linux | Works if a DeepSeek Harness (DSH) desktop build exists for the platform and **Node ≥ 22.15** is installed. Use `capture.sh` instead of `capture.cmd`. |
+| iOS / Android | Not possible. The DeepSeek Harness (DSH) desktop app is an Electron host; there is no host process on mobile for the plugin to load into. |
+| Other harnesses | Not supported. `index.js` is bound to DeepSeek Harness (DSH)'s `ctx.systemPrompt.section` API and `capture.mjs` to DeepSeek Harness (DSH)'s session file layout. |
 
 ## If your environment does not match
 
 - **Node is too old (no zstd):** install Node 22+ (`nvm`, `brew install node`, or the official installer). On Windows you can skip Node entirely: `ELECTRON_RUN_AS_NODE=1 "DeepSeek Harness.exe" capture.mjs`.
 - **Not on Windows:** use `capture.sh`; the scripts themselves have no platform-specific code.
-- **DSH has no build for your OS:** the plugin has nothing to attach to. The scripts still work standalone if you only want the digest (`capture.mjs` needs session logs from somewhere).
+- **DeepSeek Harness (DSH) has no build for your OS:** the plugin has nothing to attach to. The scripts still work standalone if you only want the digest (`capture.mjs` needs session logs from somewhere).
 - **Different harness:** port only the injection layer — read four Markdown files and add them to the system prompt of your host. `capture.mjs`, `distill.mjs` and `search.mjs` are independent of the host.
 - **Model is not DeepSeek:** point `DEEPSEEK_BASE_URL` at any OpenAI-compatible `/chat/completions` endpoint and set `DEEPSEEK_MODEL` accordingly.
 
@@ -84,7 +84,7 @@ Searches the memory files and the raw session logs. Results are printed only; no
 - No vector retrieval and no relevance ranking: the newest slice of each file is injected, nothing else.
 - Injection is byte-truncated, so as `sessions.md` grows the oldest sessions eventually fall out.
 - Contradictory entries in `pinned.md` are not detected; only a human reading it will notice.
-- Session format assumptions: multi-frame zstd, one JSON event per line under `~/.dsh/sessions`. A DSH storage change breaks `capture.mjs` and `search.mjs` until updated.
+- Session format assumptions: multi-frame zstd, one JSON event per line under `~/.dsh/sessions`. A DeepSeek Harness (DSH) storage change breaks `capture.mjs` and `search.mjs` until updated.
 
 ## Privacy
 

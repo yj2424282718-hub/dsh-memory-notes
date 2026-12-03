@@ -1,6 +1,6 @@
 @echo off
 rem Run the session digest (capture.mjs) and the distiller (distill.mjs).
-rem DSH's own executable runs scripts as Node when ELECTRON_RUN_AS_NODE=1.
+rem The DeepSeek Harness (DSH) executable runs scripts as Node when ELECTRON_RUN_AS_NODE=1.
 rem Set DSH_EXE to the full path of your DeepSeek Harness executable first.
 setlocal
 

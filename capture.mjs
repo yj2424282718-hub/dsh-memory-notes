@@ -1,5 +1,5 @@
 /**
- * Build an automatic digest of past DSH sessions.
+ * Build an automatic digest of past DeepSeek Harness (DSH) sessions.
  *
  * Reads every session.v4.jsonl.zstd under ~/.dsh/sessions, decodes only the frames it
  * needs (first frames for the opening request, last frames for the latest exchange),

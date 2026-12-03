@@ -61,7 +61,7 @@ schtasks /Create /TN "DSH-Memory-Capture" /SC MINUTE /MO 30 ^
 
 `capture_hidden.vbs` starts `capture.cmd` with a hidden console window, so scheduled runs never flash a cmd window on the desktop. Keep the `.vbs` and `capture.cmd` in the same folder; the vbs resolves the cmd relative to its own location. To debug with a visible window, point the task at `capture.cmd` directly instead.
 
-`capture.cmd` sets `ELECTRON_RUN_AS_NODE=1` so DSH's own executable runs the scripts as Node — no separate Node install needed. Keep the scripts in `%USERPROFILE%\.dsh\memory\tools\`, because the cmd file calls them from that path. After editing a script, copy it back to `tools\`.
+`capture.cmd` sets `ELECTRON_RUN_AS_NODE=1` so the DeepSeek Harness (DSH) executable runs the scripts as Node — no separate Node install needed. Keep the scripts in `%USERPROFILE%\.dsh\memory\tools\`, because the cmd file calls them from that path. After editing a script, copy it back to `tools\`.
 
 On macOS / Linux use `capture.sh` from cron.
 
