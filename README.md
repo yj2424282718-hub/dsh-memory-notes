@@ -50,7 +50,7 @@ Without these scripts the plugin still works; `sessions.md` and `facts.md` simpl
 
 - `capture.mjs` scans `~/.dsh/sessions/**/session.*.zstd`, decodes only the head and tail frames, and writes `sessions.md` (5 most recent sessions in detail, older ones as a single line). Credential-shaped strings and harness-injected messages are filtered out.
 - `distill.mjs` hashes `sessions.md` first and skips the request when nothing changed, so an idle machine costs nothing. When it does run, it asks a chat model for scored facts: score ≥ 4 goes to `facts.md` (in context), score 3 goes to `tech.md` (out of context, search only). Near-duplicates are dropped by 2-gram similarity.
-- Schedule it, for example every 30 minutes with Task Scheduler on Windows or `cron` elsewhere.
+- Schedule it, for example every 30 minutes with Task Scheduler on Windows or `cron` elsewhere. On Windows, register `capture_hidden.vbs` instead of `capture.cmd` so the run stays silent (no cmd window pops up every half hour); see `docs/DETAIL.md`.
 
 API key comes from `DEEPSEEK_API_KEY` or `tools/.deepseek_key`. Without a key, `distill.mjs` exits quietly.
 
